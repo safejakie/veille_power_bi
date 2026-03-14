@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power BI - Dev Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>Veille technologique : <span>Power BI</span></h1>
+            <p class="subtitle">APIs, Architecture & Implémentation — L'essentiel pour un développeur data</p>
+        </header>
+
+        <nav class="toc">
+            <h2>Sommaire</h2>
+            <ul>
+                <li><a href="#definition">Qu'est-ce que Power BI</a></li>
+                <li><a href="#processus">Processus ETL complet</a></li>
+                <li><a href="#stockage">Modes de stockage</a></li>
+                <li><a href="#cas">Cas d'usage par secteur</a></li>
+                <li><a href="#avantages">Avantages & Limites</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+
+            <!-- DÉFINITION -->
+            <section id="definition">
+                <h2>Qu'est-ce que Power BI ?</h2>
+                <div class="card">
+                    <h3>La solution de Business Intelligence de Microsoft</h3>
+                    <p><strong>Power BI est une plateforme d'analyse de données</strong> qui permet de transformer des données brutes — fichiers Excel, bases de données, APIs web — en rapports visuels et tableaux de bord interactifs, pour prendre des décisions fondées sur les données.</p>
+                    <p>Lancé en 2013, Power BI s'est imposé comme l'alternative la plus accessible aux solutions premium comme Tableau. Il détient aujourd'hui environ <strong>29 % du marché BI mondial</strong> et est classé leader dans le Magic Quadrant de Gartner depuis plusieurs années consécutives. Sa popularité repose sur trois piliers : son intégration native à l'écosystème Microsoft, son coût très compétitif, et sa capacité à évoluer du simple tableau Excel jusqu'à des architectures data complexes.</p>
+
+                    <div class="feature">
+                        <h4>Les composants clés</h4>
+                        <ul>
+                            <li><strong>Power BI Desktop :</strong> Application Windows gratuite où l'on crée les rapports, les modèles de données et les mesures DAX.</li>
+                            <li><strong>Power BI Service :</strong> Plateforme cloud (app.powerbi.com) pour publier, partager et gérer les rapports en équipe.</li>
+                            <li><strong>Power BI Mobile :</strong> Applications iOS et Android pour consulter les tableaux de bord en déplacement.</li>
+                            <li><strong>Power Query :</strong> Moteur de transformation des données intégré, basé sur le langage M.</li>
+                            <li><strong>DAX (Data Analysis Expressions) :</strong> Langage de formules pour créer des indicateurs et des calculs avancés.</li>
+                            <li><strong>Connecteurs :</strong> Plus de 200 sources supportées nativement (SQL, Salesforce, Google Analytics, Azure, REST API…).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROCESSUS ETL -->
+            <section id="processus">
+                <h2>Processus complet — du données aux insights</h2>
+                <div class="card">
+                    <h3>Le cycle ETL : Extract → Transform → Load → Visualize → Share</h3>
+                    <p>Toute solution Power BI suit ce cycle. Comprendre chacune de ces étapes est fondamental pour un développeur data, car c'est lui qui structure l'ensemble de la chaîne.</p>
+
+                    <div class="component">
+                        <h4>1 — EXTRACT : Récupérer les données</h4>
+                        <p>Power BI se connecte à vos sources via ses connecteurs natifs : fichiers Excel ou CSV, bases SQL Server, MySQL ou PostgreSQL, services cloud comme Azure, Salesforce ou Google Sheets, et APIs REST personnalisées. La connexion peut être en mode direct ou via une passerelle de données pour les sources on-premise.</p>
+                        <p><strong>Exemple concret :</strong> Votre CRM Salesforce contient tous les clients et leurs opportunités commerciales. Power BI interroge l'API Salesforce chaque nuit pour récupérer la liste mise à jour des contacts et deals.</p>
+                    </div>
+
+                    <div class="component">
+                        <h4>2 — TRANSFORM : Nettoyer et structurer</h4>
+                        <p>Power Query est l'éditeur de transformation intégré à Power BI Desktop. Il permet de supprimer les lignes vides, de fusionner plusieurs tables, de corriger des formats incorrects, de filtrer des anomalies, ou de pivoter des colonnes. Chaque opération est enregistrée sous forme d'étapes reproductibles dans un script M. Aucune modification n'est appliquée aux données sources.</p>
+                        <p><strong>Exemple concret :</strong> Une colonne "Date" stockée en texte dans la base source est convertie en type date. Des montants négatifs aberrants sont filtrés. Des colonnes inutiles sont supprimées pour alléger le modèle.</p>
+                    </div>
+
+                    <div class="component">
+                        <h4>3 — LOAD : Modéliser les données</h4>
+                        <p>C'est l'étape la plus technique et souvent la plus déterminante pour les performances. On organise les tables en <strong>schéma en étoile</strong> (une table de faits centrale reliée à des tables de dimensions) et on crée des mesures en DAX pour produire des indicateurs métier précis. Un modèle bien conçu rend toutes les analyses plus rapides et les formules DAX plus simples à écrire.</p>
+                        <p><strong>Exemple concret :</strong> <code>Profit = [Revenu total] - [Coûts totaux]</code>, <code>Croissance MoM = DIVIDE([Ventes mois] - [Ventes mois précédent], [Ventes mois précédent])</code>.</p>
+                    </div>
+
+                    <div class="component">
+                        <h4>4 — VISUALIZE : Construire les rapports</h4>
+                        <p>On assemble les visuels — graphiques en barres, courbes, matrices, cartes géographiques, jauges, KPIs — en glissant les champs du modèle sur le canevas. Tous les visuels d'une même page sont interconnectés : cliquer sur une barre filtre instantanément l'ensemble du rapport. Des visuels personnalisés supplémentaires sont disponibles via la marketplace AppSource.</p>
+                        <p><strong>Exemple concret :</strong> Un graphique en courbes pour les ventes mensuelles sur 12 mois, une carte pour visualiser les performances par région, une matrice pour comparer les produits.</p>
+                    </div>
+
+                    <div class="component">
+                        <h4>5 — SHARE : Publier et sécuriser</h4>
+                        <p>Le rapport est publié sur Power BI Service. On configure les droits d'accès par utilisateur ou groupe, les actualisations automatiques (jusqu'à 48 fois par jour en Premium), et la <strong>Row-Level Security (RLS)</strong> — un mécanisme qui filtre les données selon l'identité de l'utilisateur connecté. Chaque collaborateur voit uniquement les données qui le concernent, sans rapport séparé à maintenir.</p>
+                        <p><strong>Exemple concret :</strong> Le directeur commercial voit toutes les régions. Chaque manager régional ne voit que ses propres données, grâce à une règle RLS basée sur son adresse e-mail.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODES DE STOCKAGE -->
+            <section id="stockage">
+                <h2>Comment les données sont stockées et interrogées</h2>
+                <div class="card">
+                    <h3>Import vs DirectQuery vs Dual Mode</h3>
+                    <p>Le choix du mode de stockage est une décision architecturale majeure. Il impacte directement les performances, la fraîcheur des données et les fonctionnalités disponibles.</p>
+
+                    <div class="component">
+                        <h4>Mode IMPORT — Le plus courant</h4>
+                        <p>Les données sont téléchargées dans Power BI et stockées en mémoire, compressées par le moteur <strong>VertiPaq</strong> avec un ratio de compression d'environ 10 pour 1. Les requêtes sont extrêmement rapides car tout est en RAM. C'est le mode recommandé pour la grande majorité des projets.</p>
+                        <p><strong>Avantage :</strong> Performances maximales, toutes les fonctionnalités DAX disponibles, idéal pour des tableaux de bord très interactifs.</p>
+                        <p><strong>Limitation :</strong> Volume limité à 10 Go par dataset en Pro (plus en Premium), actualisation planifiée avec un délai (non temps réel).</p>
+                    </div>
+
+                    <div class="component">
+                        <h4>Mode DIRECTQUERY — Temps réel</h4>
+                        <p>Les données restent dans la source (SQL Server, Snowflake, BigQuery…). Chaque interaction dans Power BI génère une requête SQL envoyée directement à la base. Les données affichées sont toujours celles de l'instant présent.</p>
+                        <p><strong>Avantage :</strong> Aucune limite de volume, données en temps réel, aucune duplication de données.</p>
+                        <p><strong>Limitation :</strong> Plus lent (chaque clic = une requête réseau), certaines fonctions DAX non disponibles, charge importante sur la base source.</p>
+                    </div>
+
+                    <div class="component">
+                        <h4>Mode DUAL — Hybride</h4>
+                        <p>Certaines tables sont en mode Import (les dimensions, souvent petites), d'autres en DirectQuery (les tables de faits, volumineuses). Power BI choisit dynamiquement le mode optimal selon la requête. Ce mode est particulièrement adapté aux architectures Direct Lake dans Microsoft Fabric.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAS D'USAGE -->
+            <section id="cas">
+                <h2>Cas d'usage réels par secteur</h2>
+                <div class="card">
+                    <div class="feature">
+                        <h4>Vente & Commerce</h4>
+                        <ul>
+                            <li>Tableau de bord des ventes en temps réel (pipeline, deals ouverts, prévisions trimestrielles)</li>
+                            <li>Analyse RFM (Recency, Frequency, Monetary) pour segmenter et scorer les clients</li>
+                            <li>Suivi du ROI par canal et par campagne marketing</li>
+                            <li>Prévisions de chiffre d'affaires basées sur les données historiques via des modèles statistiques</li>
+                        </ul>
+                    </div>
+                    <div class="feature">
+                        <h4>Finance & Comptabilité</h4>
+                        <ul>
+                            <li>Analyses budgétaires avec comparaison réel vs prévu, écarts par poste</li>
+                            <li>Tableaux de bord trésorerie : flux de trésorerie, liquidités, DSO (Days Sales Outstanding)</li>
+                            <li>Analyses de profitabilité par produit, client ou région</li>
+                            <li>Rapports consolidés multi-entités et multi-devises avec conversion automatique</li>
+                        </ul>
+                    </div>
+                    <div class="feature">
+                        <h4>Opérations & Production</h4>
+                        <ul>
+                            <li>Suivi en temps réel des KPIs industriels : TRS (Taux de Rendement Synthétique), OEE, qualité</li>
+                            <li>Optimisation de la chaîne d'approvisionnement : niveaux de stock, délais fournisseurs</li>
+                            <li>Traçabilité de production et analyse des causes de défauts</li>
+                            <li>Maintenance prédictive via connexion aux capteurs IoT</li>
+                        </ul>
+                    </div>
+                    <div class="feature">
+                        <h4>Ressources Humaines</h4>
+                        <ul>
+                            <li>Analyse du turnover : identification des profils et départements à risque</li>
+                            <li>Pyramide des âges, suivi des effectifs, taux d'absentéisme</li>
+                            <li>Coût moyen par employé, productivité par département</li>
+                            <li>Suivi des formations, certifications et plans de montée en compétences</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AVANTAGES & LIMITES -->
+            <section id="avantages">
+                <h2>Avantages & Limites</h2>
+                <div class="card">
+                    <h3>Pourquoi Power BI domine le marché BI ?</h3>
+                    <p>Power BI n'est pas exempt de limitations, mais son rapport fonctionnalités / coût reste inégalé dans le secteur. Voici une analyse honnête pour aider à décider si c'est le bon outil pour un projet donné.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Avantages</th>
+                                <th>Limitations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Coût :</strong> ~9 €/mois par utilisateur (vs ~70 € pour Tableau)</td>
+                                <td><strong>Volume :</strong> Limité à 10 Go par dataset en licence Pro</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Écosystème Microsoft :</strong> Intégration native avec Excel, Azure, Teams, SharePoint, SQL Server</td>
+                                <td><strong>Dépendance Microsoft :</strong> Moins adapté aux environnements Google Cloud ou AWS</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DAX puissant :</strong> Calculs complexes, analyses temporelles avancées, variables</td>
+                                <td><strong>Courbe d'apprentissage :</strong> DAX est difficile à maîtriser sans pratique régulière</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mises à jour mensuelles :</strong> Nouvelles fonctionnalités livrées chaque mois par Microsoft</td>
+                                <td><strong>Mode mobile :</strong> Expérience moins optimisée que sur desktop</td>
+                            </tr>
+                            <tr>
+                                <td><strong>API REST :</strong> Automatisation complète (actualisations, exports, administration)</td>
+                                <td><strong>DirectQuery :</strong> Performances dégradées sur de grands volumes en temps réel</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fabric :</strong> Intégration dans une plateforme data unifiée end-to-end</td>
+                                <td><strong>Personnalisation visuelle :</strong> Moins flexible que d3.js ou Plotly pour des visuels très spécifiques</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+
+            <!-- CONCLUSION -->
+            <section id="conclusion">
+                <h2>Conclusion</h2>
+                <div class="card">
+                    <h3>Power BI, un outil incontournable pour le développeur data</h3>
+                    <p>Power BI est bien plus qu'un outil de visualisation. La modélisation des données, la maîtrise du DAX, la sécurité via le RLS et l'automatisation par les APIs en font un composant technique à part entière d'une architecture data moderne.</p>
+                    <p>Son intégration dans <strong>Microsoft Fabric</strong> permet aujourd'hui de couvrir l'ensemble du pipeline data dans un seul environnement. Dans un marché où Power BI figure régulièrement dans les offres d'emploi aux côtés de SQL et Python, c'est une compétence concrète et valorisable pour tout profil data.</p>
+                </div>
+            </section>
+
+        <footer>
+            <p>Veille Technologique POWER BI</p>
+        </footer>
+
+    </div>
+</body>
+</html>
